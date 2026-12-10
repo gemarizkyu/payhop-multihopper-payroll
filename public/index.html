@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayHop — Payroll payouts via MultiHopper</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>PayHop</h1>
+  <p class="sub">Payroll &amp; contributor payouts on Solana, routed discreetly through
+  <a href="https://dev-docs.multihopper.com/quickstart" target="_blank" rel="noopener">MultiHopper</a>.
+  One CSV in, scheduled multi-hop delivery out — up to 20 recipients per transfer.</p>
+  <div id="configBar" class="config">Loading config…</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Wallet</h2>
+    <button id="connectBtn">Connect Phantom wallet</button>
+    <span id="walletLabel" class="muted">Not connected — connect to sign payroll transfers (devnet SOL for testing).</span>
+    <label class="mock"><input type="checkbox" id="mockToggle"> Demo mode (mock MultiHopper API — no key, no wallet, no real funds)</label>
+  </section>
+
+  <section class="card">
+    <h2>2 · Payroll list</h2>
+    <div class="tabs">
+      <button id="tabPayroll" class="tab active">Multi-Send payroll (CSV)</button>
+      <button id="tabSingle" class="tab">Single scheduled send</button>
+    </div>
+    <div id="payrollPane">
+      <textarea id="csvInput" rows="7" spellcheck="false"
+        placeholder="name,wallet,amount&#10;Alice,7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU,1.5"></textarea>
+      <div class="row">
+        <button id="sampleBtn">Load sample CSV</button>
+        <button id="parseBtn">Validate list</button>
+        <span id="parseOut" class="muted"></span>
+      </div>
+      <table id="previewTable" hidden>
+        <thead><tr><th>#</th><th>Name</th><th>Wallet</th><th>Amount</th><th>Raw</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="singlePane" hidden>
+      <label>Recipient wallet <input id="singleWallet" size="46" placeholder="Solana address"></label>
+      <label>Amount <input id="singleAmount" type="number" min="0" step="any" placeholder="1.0"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Token &amp; routing</h2>
+    <div class="row">
+      <label>Token
+        <select id="tokenSel"><option value="SOL">SOL</option><option value="USDC">USDC</option></select>
+      </label>
+      <label>Hops (3–10) <input id="hopsInput" type="number" min="3" max="10" value="5"></label>
+      <label>Deliver in
+        <select id="delaySel">
+          <option value="300">5 minutes</option>
+          <option value="3600">1 hour</option>
+          <option value="86400" selected>24 hours</option>
+          <option value="604800">7 days</option>
+        </select>
+      </label>
+      <button id="quoteBtn">Get quote</button>
+    </div>
+    <pre id="quoteOut" class="out">No quote yet.</pre>
+  </section>
+
+  <section class="card">
+    <h2>4 · Send</h2>
+    <p class="muted">Flow: create transfer → prepare → sign keeper-funding tx first →
+    confirm → sign remaining txs in order → confirm → track delivery.
+    The 0.5% MultiHopper fee and screening fee are shown in the quote before you sign anything.</p>
+    <button id="sendBtn" disabled>Sign &amp; send payroll</button>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Receipts</h2>
+    <table id="receiptTable">
+      <thead><tr><th>Batch</th><th>Transfer ID</th><th>Status</th><th>Recipients</th><th>Total</th><th>Explorer</th></tr></thead>
+      <tbody><tr><td colspan="6" class="muted">No transfers yet.</td></tr></tbody>
+    </table>
+    <button id="exportBtn" disabled>Export receipts CSV</button>
+    <p class="muted small">MultiHopper routes reduce simple origin→destination linkage; they do not
+    erase on-chain history or guarantee anonymity. Funds are never pooled or commingled.
+    Screening fee (mainnet): 0.002 SOL per screened wallet, non-refundable even if flagged.</p>
+  </section>
+</main>
+
+<footer>
+  <p>PayHop — built for the MultiHopper Build &amp; Route Challenge on Superteam Earn.
+  Non-custodial: PayHop never holds funds or keys; your wallet signs every transaction.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

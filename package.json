@@ -1,0 +1,1 @@
+{"description":"Payroll & contributor payouts on Solana routed through MultiHopper Multi-Send. Built for the MultiHopper Build & Route Challenge (Superteam Earn).","engines":{"node":">=20"},"license":"MIT","name":"payhop","scripts":{"start":"node server.mjs","start:mock":"MH_MOCK=1 node server.mjs","test":"node --test test/*.test.mjs"},"type":"module","version":"0.1.0"}
